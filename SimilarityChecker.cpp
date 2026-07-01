@@ -6,14 +6,14 @@ const int MINIMUM_SCORE = 0;
 const int MAX_SCORE = 60;
 class SimilarityChecker {
 public:
-	int calcLengthScore(const string& a, const string& b) {
-		if (a.length() == b.length()) return MAX_SCORE;
+	int calcLengthScore(const string& compareStr1, const string& compareStr2) {
+		if (compareStr1.length() == compareStr2.length()) return MAX_SCORE;
 
-		double longLength = a.length() >= b.length() ? a.length() : b.length();
-		double shortLength = a.length() >= b.length() ? b.length() : a.length();
+		double longLength = compareStr1.length() >= compareStr2.length() ? compareStr1.length() : compareStr2.length();
+		double shortLength = compareStr1.length() >= compareStr2.length() ? compareStr2.length() : compareStr1.length();
 		double gap = longLength - shortLength;
-		double percentOfSimilarity = 1 - (gap / shortLength) <= 0 ? 0 : 1 - (gap / shortLength);
+		double percentOfSimilarity = 1 - (gap / shortLength) <= MINIMUM_SCORE ? MINIMUM_SCORE : 1 - (gap / shortLength);
 		
-		return percentOfSimilarity * 60;
+		return percentOfSimilarity * MAX_SCORE;
 	}
 };
